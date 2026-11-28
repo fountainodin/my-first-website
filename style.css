@@ -269,6 +269,9 @@ h2 {
 
 .project-gallery img {
     width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: top center;
     border: 1px solid var(--border-soft);
     border-bottom: none;
     border-radius: 10px 10px 0 0;
@@ -551,6 +554,10 @@ textarea:focus-visible {
         padding: 14px 14px 0;
     }
 
+    .project-gallery img {
+        height: 180px;
+    }
+
     .project-body {
         padding: 18px;
     }
@@ -563,17 +570,5 @@ textarea:focus-visible {
     .project-links .btn {
         flex: 1 1 140px;
         text-align: center;
-    }
-}
-.project-gallery img {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    object-position: top center;
-}
-
-@media (max-width: 600px) {
-    .project-gallery img {
-        height: 180px;
     }
 }

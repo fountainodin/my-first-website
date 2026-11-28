@@ -5,156 +5,234 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fountain Odin | Software Engineer Portfolio</title>
     <meta name="description" content="Fountain Odin is a 100-level Software Engineering student learning web development. View my projects and get in touch.">
-<meta name="author" content="Fountain Odin">
-<meta property="og:title" content="Fountain Odin | Software Engineer Portfolio">
-<meta property="og:description" content="Aspiring software engineer building websites with HTML, CSS and JavaScript.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://fountainodin.github.io/my-first-website/">
-<meta property="og:image" content="https://fountainodin.github.io/my-first-website/profile-new.jpg">
+    <meta name="author" content="Fountain Odin">
+    <meta property="og:title" content="Fountain Odin | Software Engineer Portfolio">
+    <meta property="og:description" content="Aspiring software engineer building websites with HTML, CSS and JavaScript.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fountainodin.github.io/my-first-website/">
+    <meta property="og:image" content="https://fountainodin.github.io/my-first-website/profile-new.jpg">
     <meta name="google-site-verification" content="ZA_x12R8Pth0YJ3ZDc7OV4M5XQ_lOLEKxTdWD52xeg8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-    <img src="profile-new.jpg" alt="Fountain Odin, Software Engineer" class="profile-picture">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <h1>My Portfolio</h1>
-    <p id="typing-text">Aspiring Software Engineer</p>
-</header>
+    <header>
+        <img src="profile-new.jpg" alt="Fountain Odin, Software Engineering student" class="profile-picture">
+
+        <h1>Fountain Odin</h1>
+        <p id="typing-text">Aspiring Software Engineer</p>
+
+        <div class="hero-links">
+            <a class="btn" href="#projects">View My Projects</a>
+            <a class="btn btn-outline" href="#contact">Contact Me</a>
+        </div>
+    </header>
 
     <nav>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
-
     </nav>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>Hi, I'm Fountain Odin, a 100-level Software Engineering student at the University of Benin. I build simple, responsive websites and web apps with HTML, CSS and JavaScript.</p>
-<p>I'm new to coding and I learn by building. So far that includes this portfolio, an interactive greeting site, and StudyFlow, a study dashboard with tasks, a focus timer, notes and backup.</p>
-<p>I'm open to small projects, like websites for businesses, schools or events, where I can deliver clean, mobile-friendly pages while I keep growing.</p>
-    </section>
+    <main id="main">
 
+        <section id="about">
+            <h2>About Me</h2>
+            <p>Hi, I'm Fountain Odin, a 100-level Software Engineering student at the University of Benin. I build simple, responsive websites and web apps with HTML, CSS and JavaScript.</p>
+            <p>I'm new to coding and I learn by building. So far that includes this portfolio and StudyFlow, a study dashboard with tasks, a focus timer, notes and backup.</p>
+            <p>I'm open to small projects, like websites for businesses, schools or events, where I can deliver clean, mobile-friendly pages while I keep growing.</p>
 
-<section id="skills">
-    <h2>My Skills</h2>
-    <p>Technologies I am learning on my Software Engineering journey.</p>
+            <ul class="about-facts">
+                <li>University of Benin, Nigeria</li>
+                <li>Software Engineering, 100 Level</li>
+                <li>Open to small web projects</li>
+            </ul>
+        </section>
 
-    <div class="skill">
-        <div class="skill-info">
-            <span>HTML</span>
-            <span>Learning</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-progress" data-progress="40"></div>
-        </div>
-    </div>
+        <section id="skills">
+            <h2>My Skills</h2>
+            <p>Technologies I am learning on my Software Engineering journey, and where I have used them.</p>
 
-    <div class="skill">
-        <div class="skill-info">
-            <span>CSS</span>
-            <span>Learning</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-progress" data-progress="30"></div>
-        </div>
-    </div>
+            <div class="skills-grid">
 
-    <div class="skill">
-        <div class="skill-info">
-            <span>JavaScript</span>
-            <span>Beginner</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-progress" data-progress="15"></div>
-        </div>
-    </div>
+                <div class="skill">
+                    <div class="skill-info">
+                        <span class="skill-name">HTML</span>
+                        <span class="skill-level">Learning</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="40" role="progressbar" aria-label="HTML progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p class="skill-note">Portfolio, StudyFlow</p>
+                </div>
 
-    <div class="skill">
-        <div class="skill-info">
-            <span>Python</span>
-            <span>Starting out</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-progress" data-progress="5"></div>
-        </div>
-    </div>
+                <div class="skill">
+                    <div class="skill-info">
+                        <span class="skill-name">CSS</span>
+                        <span class="skill-level">Learning</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="30" role="progressbar" aria-label="CSS progress" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p class="skill-note">Dark themes, responsive layouts</p>
+                </div>
 
-    <div class="skill">
-        <div class="skill-info">
-            <span>Git and GitHub</span>
-            <span>Starting out</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-progress" data-progress="10"></div>
-        </div>
-    </div>
-</section>
+                <div class="skill">
+                    <div class="skill-info">
+                        <span class="skill-name">JavaScript</span>
+                        <span class="skill-level">Beginner</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="15" role="progressbar" aria-label="JavaScript progress" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p class="skill-note">Task manager, timer, notes</p>
+                </div>
 
+                <div class="skill">
+                    <div class="skill-info">
+                        <span class="skill-name">Git and GitHub</span>
+                        <span class="skill-level">Beginner</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="25" role="progressbar" aria-label="Git and GitHub progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p class="skill-note">Commits, pushes, GitHub Pages</p>
+                </div>
 
+                <div class="skill">
+                    <div class="skill-info">
+                        <span class="skill-name">Python</span>
+                        <span class="skill-level">Starting out</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="5" role="progressbar" aria-label="Python progress" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p class="skill-note">Just getting started</p>
+                </div>
 
-<section id="projects">
-    <h2>My Projects</h2>
-    <p>Here are some projects I am building as I learn Software Engineering.</p>
+            </div>
+        </section>
 
-    <div class="projects-container">
-        <div class="project-card">
-            <h3>🌐 Personal Portfolio</h3>
-            <p>A personal website built with HTML and CSS to introduce myself and showcase my progress.</p>
-            <span>HTML • CSS</span>
-        </div>
+        <section id="projects">
+            <h2>My Projects</h2>
+            <p>Things I have built while learning Software Engineering.</p>
 
-        <div class="project-card">
-            <h3>⚡ Interactive Website</h3>
-            <p>A website with interactive buttons, a greeting feature, and a contact form using JavaScript.</p>
-            <span>HTML • CSS • JavaScript</span>
-        </div>
+            <div class="projects-container">
 
-        <div class="project-card">
-            <h3>📚 StudyFlow</h3>
-<p>A student dashboard for managing tasks, tracking coding skills, running a focus timer and saving study notes. Data is saved in the browser.</p>
-<span>HTML • CSS • JavaScript</span>
-<p>
-    <a href="https://fountainodin.github.io/StudyFlow/" target="_blank" rel="noopener">Live demo</a> |
-    <a href="https://github.com/fountainodin/StudyFlow" target="_blank" rel="noopener">GitHub</a>
-</p>
-        </div>
-    </div>
-</section>
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <figure>
+                            <img src="studyflow-desktop.png" alt="StudyFlow dashboard on a laptop, showing task, skill and session totals" loading="lazy">
+                        </figure>
+                        <figure>
+                            <img src="studyflow-mobile.jpeg" alt="StudyFlow on a phone" loading="lazy">
+                        </figure>
+                    </div>
 
+                    <div class="project-body">
+                        <h3>📚 StudyFlow</h3>
+                        <p>A study dashboard for students. Data stays in the browser, with backup and restore.</p>
 
-    <input type="text" id="visitorName" placeholder="Enter your name">
+                        <ul class="highlights">
+                            <li>Tasks with priority, due dates and overdue warnings</li>
+                            <li>Focus timer that keeps running after a refresh</li>
+                            <li>Notes with search and a subject filter</li>
+                            <li>7-day activity chart and a daily goal</li>
+                        </ul>
 
-    <button onclick="greetVisitor()">Greet Me</button>
-<p id="greeting"></p>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>localStorage</li>
+                        </ul>
 
-    <button onclick="changeMessage()">Change Message</button>
+                        <div class="project-links">
+                            <a class="btn" href="https://fountainodin.github.io/StudyFlow/" target="_blank" rel="noopener">Live demo</a>
+                            <a class="btn btn-outline" href="https://github.com/fountainodin/StudyFlow" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </article>
 
-    <button onclick="changeBackground()">Change Background</button>
+                <article class="project-card">
+                    <div class="project-body">
+                        <h3>🌐 This Portfolio</h3>
+                        <p>The site you are on now, built from scratch.</p>
 
-<section id="contact">
-    <h2>Contact Me</h2>
+                        <ul class="highlights">
+                            <li>Responsive dark layout for phone and desktop</li>
+                            <li>Animated skill bars and a typing effect</li>
+                            <li>Contact form that sends real messages</li>
+                            <li>SEO tags and Google Search Console set up</li>
+                        </ul>
 
-    <form id="contactForm" action="https://formspree.io/f/xoedrpda" method="POST">
-        <label for="contactName">Your Name</label>
-        <input type="text" id="contactName" name="name" placeholder="Enter your name" required>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>Formspree</li>
+                        </ul>
 
-        <label for="contactEmail">Your Email</label>
-        <input type="email" id="contactEmail" name="email" placeholder="Enter your email" required>
+                        <div class="project-links">
+                            <a class="btn btn-outline" href="https://github.com/fountainodin/my-first-website" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </article>
 
-        <label for="contactMessage">Your Message</label>
-        <textarea id="contactMessage" name="message" placeholder="Write your message" rows="5" required></textarea>
+            </div>
+        </section>
 
-        <input type="hidden" name="_subject" value="New message from your portfolio">
+        <section id="demo">
+            <h2>Try the Interactive Demo</h2>
+            <p>A small JavaScript demo: greet yourself, change the message, or switch the page colour.</p>
 
-        <button type="submit">Send Message</button>
-    </form>
-    <p id="formStatus" role="status"></p>
-</section>
+            <div class="demo-controls">
+                <label for="visitorName" class="sr-only">Your name</label>
+                <input type="text" id="visitorName" placeholder="Enter your name">
+                <button type="button" onclick="greetVisitor()">Greet Me</button>
+            </div>
+            <p id="greeting" role="status"></p>
 
-<script src="script.js"></script>
+            <div class="demo-controls">
+                <button type="button" onclick="changeMessage()">Change Message</button>
+                <button type="button" onclick="changeBackground()">Change Background</button>
+            </div>
+            <p id="message" role="status"></p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <p>Have a project in mind, or just want to say hello? Send me a message.</p>
+
+            <form id="contactForm" action="https://formspree.io/f/xoedrpda" method="POST">
+                <label for="contactName">Your Name</label>
+                <input type="text" id="contactName" name="name" placeholder="Enter your name" autocomplete="name" required>
+
+                <label for="contactEmail">Your Email</label>
+                <input type="email" id="contactEmail" name="email" placeholder="Enter your email" autocomplete="email" required>
+
+                <label for="contactMessage">Your Message</label>
+                <textarea id="contactMessage" name="message" placeholder="Write your message" rows="5" required></textarea>
+
+                <input type="hidden" name="_subject" value="New message from your portfolio">
+
+                <button type="submit">Send Message</button>
+            </form>
+            <p id="formStatus" role="status"></p>
+
+            <p class="contact-links">You can also find me on <a href="https://github.com/fountainodin" target="_blank" rel="noopener">GitHub</a>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Fountain Odin. Built with HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

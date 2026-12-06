@@ -3,44 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#111827">
     <title>Fountain Odin | Software Engineer Portfolio</title>
     <meta name="description" content="Fountain Odin is a 100-level Software Engineering student learning web development. View my projects and get in touch.">
     <meta name="author" content="Fountain Odin">
+    <link rel="canonical" href="https://fountainodin.github.io/my-first-website/">
+
     <meta property="og:title" content="Fountain Odin | Software Engineer Portfolio">
     <meta property="og:description" content="Aspiring software engineer building websites with HTML, CSS and JavaScript.">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fountain Odin">
     <meta property="og:url" content="https://fountainodin.github.io/my-first-website/">
     <meta property="og:image" content="https://fountainodin.github.io/my-first-website/profile-new.jpg">
+    <meta property="og:image:alt" content="Fountain Odin, Software Engineering student">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Fountain Odin | Software Engineer Portfolio">
+    <meta name="twitter:description" content="Aspiring software engineer building websites with HTML, CSS and JavaScript.">
+    <meta name="twitter:image" content="https://fountainodin.github.io/my-first-website/profile-new.jpg">
+
     <meta name="google-site-verification" content="ZA_x12R8Pth0YJ3ZDc7OV4M5XQ_lOLEKxTdWD52xeg8" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+
+    <!-- Scroll-reveal animations only run when JavaScript is available.
+         If script.js fails to load, the fallback below shows everything after 3 seconds. -->
+    <script>
+        document.documentElement.classList.add("js");
+        setTimeout(function () {
+            if (!window.portfolioReady) {
+                document.documentElement.classList.remove("js");
+            }
+        }, 3000);
+    </script>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-        <img src="profile-new.jpg" alt="Fountain Odin, Software Engineering student" class="profile-picture">
+    <header id="top" class="hero">
+        <div class="hero-inner">
+            <img src="profile-new.jpg" alt="Fountain Odin, Software Engineering student" class="profile-picture" width="150" height="150" fetchpriority="high" decoding="async">
 
-        <h1>Fountain Odin</h1>
-        <p id="typing-text">Aspiring Software Engineer</p>
+            <p class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>Open to small web projects</p>
 
-        <div class="hero-links">
-            <a class="btn" href="#projects">View My Projects</a>
-            <a class="btn btn-outline" href="#contact">Contact Me</a>
+            <h1>Fountain Odin</h1>
+
+            <p class="hero-role">
+                <span class="sr-only">Aspiring Software Engineer</span>
+                <span id="typing-text" aria-hidden="true">Aspiring Software Engineer</span>
+            </p>
+
+            <p class="hero-intro">Software Engineering student at the University of Benin, building simple, responsive websites with HTML, CSS and JavaScript.</p>
+
+            <div class="hero-links">
+                <a class="btn" href="#projects">View My Projects</a>
+                <a class="btn btn-outline" href="#contact">Contact Me</a>
+                <a class="btn btn-outline btn-icon" href="https://github.com/fountainodin" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                    GitHub
+                </a>
+            </div>
         </div>
     </header>
 
-    <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+    <nav aria-label="Primary">
+        <div class="nav-inner">
+            <a class="nav-brand" href="#top" aria-label="Fountain Odin, back to top">FO</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#demo">Demo</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
     </nav>
 
     <main id="main">
 
-        <section id="about">
+        <section id="about" class="reveal">
             <h2>About Me</h2>
             <p>Hi, I'm Fountain Odin, a 100-level Software Engineering student at the University of Benin. I build simple, responsive websites and web apps with HTML, CSS and JavaScript.</p>
             <p>I'm new to coding and I learn by building. So far that includes this portfolio and StudyFlow, a study dashboard with tasks, a focus timer, notes and backup.</p>
@@ -53,7 +96,7 @@
             </ul>
         </section>
 
-        <section id="skills">
+        <section id="skills" class="reveal">
             <h2>My Skills</h2>
             <p>Technologies I am learning on my Software Engineering journey, and where I have used them.</p>
 
@@ -117,7 +160,7 @@
             </div>
         </section>
 
-        <section id="projects">
+        <section id="projects" class="reveal">
             <h2>My Projects</h2>
             <p>Things I have built while learning Software Engineering.</p>
 
@@ -126,15 +169,16 @@
                 <article class="project-card">
                     <div class="project-gallery">
                         <figure>
-                            <img src="studyflow-desktop.png" alt="StudyFlow dashboard on a laptop, showing task, skill and session totals" loading="lazy">
+                            <img src="studyflow-desktop.png" alt="StudyFlow dashboard on a laptop, showing task, skill and session totals" loading="lazy" decoding="async">
                         </figure>
                         <figure>
-                            <img src="studyflow-mobile.jpeg" alt="StudyFlow on a phone" loading="lazy">
+                            <img src="studyflow-mobile.jpeg" alt="StudyFlow on a phone" loading="lazy" decoding="async">
                         </figure>
                     </div>
 
                     <div class="project-body">
-                        <h3>📚 StudyFlow</h3>
+                        <p class="project-type">Web app</p>
+                        <h3><span aria-hidden="true">📚</span> StudyFlow</h3>
                         <p>A study dashboard for students. Data stays in the browser, with backup and restore.</p>
 
                         <ul class="highlights">
@@ -144,7 +188,7 @@
                             <li>7-day activity chart and a daily goal</li>
                         </ul>
 
-                        <ul class="tags">
+                        <ul class="tags" aria-label="Technologies used">
                             <li>HTML</li>
                             <li>CSS</li>
                             <li>JavaScript</li>
@@ -152,15 +196,16 @@
                         </ul>
 
                         <div class="project-links">
-                            <a class="btn" href="https://fountainodin.github.io/StudyFlow/" target="_blank" rel="noopener">Live demo</a>
-                            <a class="btn btn-outline" href="https://github.com/fountainodin/StudyFlow" target="_blank" rel="noopener">GitHub</a>
+                            <a class="btn" href="https://fountainodin.github.io/StudyFlow/" target="_blank" rel="noopener">Live demo<span class="sr-only"> of StudyFlow (opens in a new tab)</span></a>
+                            <a class="btn btn-outline" href="https://github.com/fountainodin/StudyFlow" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository for StudyFlow (opens in a new tab)</span></a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card">
                     <div class="project-body">
-                        <h3>🌐 This Portfolio</h3>
+                        <p class="project-type">Website</p>
+                        <h3><span aria-hidden="true">🌐</span> This Portfolio</h3>
                         <p>The site you are on now, built from scratch.</p>
 
                         <ul class="highlights">
@@ -170,7 +215,7 @@
                             <li>SEO tags and Google Search Console set up</li>
                         </ul>
 
-                        <ul class="tags">
+                        <ul class="tags" aria-label="Technologies used">
                             <li>HTML</li>
                             <li>CSS</li>
                             <li>JavaScript</li>
@@ -178,7 +223,7 @@
                         </ul>
 
                         <div class="project-links">
-                            <a class="btn btn-outline" href="https://github.com/fountainodin/my-first-website" target="_blank" rel="noopener">GitHub</a>
+                            <a class="btn btn-outline" href="https://github.com/fountainodin/my-first-website" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository for this portfolio (opens in a new tab)</span></a>
                         </div>
                     </div>
                 </article>
@@ -186,25 +231,26 @@
             </div>
         </section>
 
-        <section id="demo">
+        <section id="demo" class="reveal">
             <h2>Try the Interactive Demo</h2>
             <p>A small JavaScript demo: greet yourself, change the message, or switch the page colour.</p>
 
-            <div class="demo-controls">
+            <form class="demo-controls" id="greetForm" novalidate>
                 <label for="visitorName" class="sr-only">Your name</label>
-                <input type="text" id="visitorName" placeholder="Enter your name">
-                <button type="button" onclick="greetVisitor()">Greet Me</button>
-            </div>
+                <input type="text" id="visitorName" placeholder="Enter your name" autocomplete="given-name">
+                <button type="submit" class="btn">Greet Me</button>
+            </form>
             <p id="greeting" role="status"></p>
 
             <div class="demo-controls">
-                <button type="button" onclick="changeMessage()">Change Message</button>
-                <button type="button" onclick="changeBackground()">Change Background</button>
+                <button type="button" id="changeMessageBtn" class="btn btn-outline">Change Message</button>
+                <button type="button" id="changeBackgroundBtn" class="btn btn-outline">Change Background</button>
+                <button type="button" id="resetBackgroundBtn" class="btn btn-ghost" hidden>Reset Background</button>
             </div>
             <p id="message" role="status"></p>
         </section>
 
-        <section id="contact">
+        <section id="contact" class="reveal">
             <h2>Contact Me</h2>
             <p>Have a project in mind, or just want to say hello? Send me a message.</p>
 
@@ -220,17 +266,25 @@
 
                 <input type="hidden" name="_subject" value="New message from your portfolio">
 
-                <button type="submit">Send Message</button>
-            </form>
-            <p id="formStatus" role="status"></p>
+                <!-- Spam trap for Formspree: real visitors never see or fill this in. -->
+                <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-            <p class="contact-links">You can also find me on <a href="https://github.com/fountainodin" target="_blank" rel="noopener">GitHub</a>.</p>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+            <p id="formStatus" role="status" aria-live="polite"></p>
+
+            <p class="contact-links">You can also find me on <a href="https://github.com/fountainodin" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>.</p>
         </section>
 
     </main>
 
     <footer>
         <p>&copy; 2026 Fountain Odin. Built with HTML, CSS and JavaScript.</p>
+        <p class="footer-links">
+            <a href="#top">Back to top</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://github.com/fountainodin" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
     </footer>
 
     <script src="script.js"></script>

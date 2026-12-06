@@ -1,4 +1,12 @@
-// ---------- Interactive buttons ----------
+// Tells the inline script in <head> that this file loaded (see index.html).
+window.portfolioReady = true;
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- Interactive demo ----------
+
+const pageColours = ["lightyellow", "lightgreen", "lightblue", "lavender"];
+let currentColour = "";
 
 function changeMessage() {
     document.getElementById("message").textContent =
@@ -6,11 +14,23 @@ function changeMessage() {
 }
 
 function changeBackground() {
-    const colours = ["lightyellow", "lightgreen", "lightblue", "lavender"];
+    // Pick a colour that is different from the current one so every click visibly changes something.
+    const options = pageColours.filter(function (colour) {
+        return colour !== currentColour;
+    });
+    currentColour = options[Math.floor(Math.random() * options.length)];
 
-    const randomIndex = Math.floor(Math.random() * colours.length);
+    document.body.style.backgroundColor = currentColour;
+    // The footer sits on the page colour, so switch its text to a dark shade for readability.
+    document.body.classList.add("custom-bg");
+    document.getElementById("resetBackgroundBtn").hidden = false;
+}
 
-    document.body.style.backgroundColor = colours[randomIndex];
+function resetBackground() {
+    currentColour = "";
+    document.body.style.backgroundColor = "";
+    document.body.classList.remove("custom-bg");
+    document.getElementById("resetBackgroundBtn").hidden = true;
 }
 
 function greetVisitor() {
@@ -25,22 +45,116 @@ function greetVisitor() {
     }
 }
 
-// ---------- Skill progress bars ----------
-// Sets each bar's width from its data-progress value.
+const greetForm = document.getElementById("greetForm");
+if (greetForm) {
+    // A form lets visitors press Enter as well as click the button.
+    greetForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        greetVisitor();
+    });
+}
 
-document.querySelectorAll(".skill-progress").forEach(function (bar) {
-    const progress = Number(bar.dataset.progress) || 0;
-    bar.style.width = progress + "%";
-});
+document.getElementById("changeMessageBtn").addEventListener("click", changeMessage);
+document.getElementById("changeBackgroundBtn").addEventListener("click", changeBackground);
+document.getElementById("resetBackgroundBtn").addEventListener("click", resetBackground);
+
+// ---------- Skill progress bars ----------
+// Each bar fills to its data-progress value the first time its section scrolls into view.
+
+const skillBars = document.querySelectorAll(".skill-progress");
+
+function fillSkillBars() {
+    skillBars.forEach(function (bar) {
+        const progress = Number(bar.dataset.progress) || 0;
+        bar.style.width = progress + "%";
+    });
+}
+
+// ---------- Scroll reveal ----------
+
+const revealSections = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) {
+                return;
+            }
+            entry.target.classList.add("is-visible");
+
+            if (entry.target.id === "skills") {
+                fillSkillBars();
+            }
+            revealObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.12 });
+
+    revealSections.forEach(function (section) {
+        revealObserver.observe(section);
+    });
+} else {
+    // Old browsers or reduced-motion: show everything straight away.
+    revealSections.forEach(function (section) {
+        section.classList.add("is-visible");
+    });
+    fillSkillBars();
+}
+
+// ---------- Highlight the current section in the navigation ----------
+
+const navLinks = document.querySelectorAll(".nav-links a");
+const trackedSections = document.querySelectorAll("main section[id]");
+
+if ("IntersectionObserver" in window) {
+    const navObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) {
+                return;
+            }
+            navLinks.forEach(function (link) {
+                const isCurrent = link.getAttribute("href") === "#" + entry.target.id;
+                link.classList.toggle("active", isCurrent);
+                if (isCurrent) {
+                    link.setAttribute("aria-current", "true");
+                    // Keep the active link visible when the nav scrolls sideways on small phones.
+                    const holder = link.parentElement;
+                    if (holder.scrollWidth > holder.clientWidth) {
+                        holder.scrollTo({
+                            left: link.offsetLeft - holder.clientWidth / 2 + link.clientWidth / 2,
+                            behavior: prefersReducedMotion ? "auto" : "smooth"
+                        });
+                    }
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+        });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+
+    trackedSections.forEach(function (section) {
+        navObserver.observe(section);
+    });
+
+    // Clear the highlight when the visitor is back at the top of the page.
+    window.addEventListener("scroll", function () {
+        if (window.scrollY < 200) {
+            navLinks.forEach(function (link) {
+                link.classList.remove("active");
+                link.removeAttribute("aria-current");
+            });
+        }
+    }, { passive: true });
+}
 
 // ---------- Contact form (sent through Formspree) ----------
 
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
 
-function setFormStatus(message) {
+function setFormStatus(message, state) {
     if (formStatus) {
         formStatus.textContent = message;
+        formStatus.dataset.state = state || "";
     }
 }
 
@@ -53,6 +167,7 @@ if (contactForm) {
 
         submitButton.disabled = true;
         submitButton.textContent = "Sending...";
+        contactForm.setAttribute("aria-busy", "true");
         setFormStatus("");
 
         try {
@@ -65,18 +180,21 @@ if (contactForm) {
             if (response.ok) {
                 contactForm.reset();
                 setFormStatus(
-                    "Thank you, " + name + "! Your message has been sent."
+                    "Thank you, " + name + "! Your message has been sent.",
+                    "success"
                 );
             } else {
-                setFormStatus("Something went wrong. Please try again.");
+                setFormStatus("Something went wrong. Please try again.", "error");
             }
         } catch (error) {
             setFormStatus(
-                "Could not send. Check your connection and try again."
+                "Could not send. Check your connection and try again.",
+                "error"
             );
         } finally {
             submitButton.disabled = false;
             submitButton.textContent = "Send Message";
+            contactForm.removeAttribute("aria-busy");
         }
     });
 }
@@ -120,6 +238,7 @@ function typeEffect() {
     setTimeout(typeEffect, speed);
 }
 
-if (typingText) {
+// Visitors who prefer reduced motion keep the static first phrase instead of the animation.
+if (typingText && !prefersReducedMotion) {
     typeEffect();
 }

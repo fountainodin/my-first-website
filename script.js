@@ -87,7 +87,7 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
             }
             revealObserver.unobserve(entry.target);
         });
-    }, { threshold: 0.12 });
+    }, { rootMargin: "0px 0px -10% 0px" });
 
     revealSections.forEach(function (section) {
         revealObserver.observe(section);
@@ -158,9 +158,52 @@ function setFormStatus(message, state) {
     }
 }
 
+// Returns an error message for a field, or an empty string if it is fine.
+function getFieldError(field) {
+    const value = field.value.trim();
+
+    if (field.name === "name") {
+        return value ? "" : "Please enter your name.";
+    }
+    if (field.name === "email") {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? "" : "Please enter a valid email address.";
+    }
+    return value.length >= 10 ? "" : "Please write at least 10 characters.";
+}
+
+function validateField(field) {
+    const error = getFieldError(field);
+    document.getElementById(field.id + "Error").textContent = error;
+    field.setAttribute("aria-invalid", error ? "true" : "false");
+    return !error;
+}
+
 if (contactForm) {
+    const fields = Array.from(contactForm.querySelectorAll("[required]"));
+
+    // Use our own messages. Without JavaScript the browser's built-in checks still apply.
+    contactForm.noValidate = true;
+
+    fields.forEach(function (field) {
+        // Re-check as the visitor types, but only after an error has been shown.
+        field.addEventListener("input", function () {
+            if (field.getAttribute("aria-invalid") === "true") {
+                validateField(field);
+            }
+        });
+    });
+
     contactForm.addEventListener("submit", async function (event) {
         event.preventDefault();
+
+        const invalid = fields.filter(function (field) {
+            return !validateField(field);
+        });
+        if (invalid.length) {
+            setFormStatus("");
+            invalid[0].focus();
+            return;
+        }
 
         const submitButton = contactForm.querySelector("button[type='submit']");
         const name = document.getElementById("contactName").value.trim();
@@ -204,8 +247,8 @@ if (contactForm) {
 const typingText = document.getElementById("typing-text");
 
 const phrases = [
-    "Aspiring Software Engineer",
-    "Future Developer",
+    "Aspiring Frontend Developer",
+    "Software Engineering Student",
     "Learning HTML, CSS & JavaScript"
 ];
 

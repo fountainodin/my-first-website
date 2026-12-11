@@ -10,10 +10,11 @@
     --text: #e2e8f0;
     --muted: #cbd5e1;
     --subtle: #94a3b8;
-    --accent: #a78bfa;
-    --accent-strong: #8b5cf6;
-    /* Slightly deeper than before so white button text passes WCAG AA contrast. */
-    --accent-gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+    --accent: #4ade80;
+    --accent-strong: #22c55e;
+    --on-accent: #052e16;
+    --accent-soft: #bbf7d0;
+    --accent-tint: #10291f;
 
     --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
     --radius-lg: 16px;
@@ -55,7 +56,7 @@ a {
 }
 
 a:hover {
-    color: #c4b5fd;
+    color: var(--accent-soft);
 }
 
 [hidden] {
@@ -97,21 +98,11 @@ a:hover {
 .hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #111827, #312e81);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
     color: white;
     text-align: center;
     padding: 84px 20px 76px;
-}
-
-/* Soft glow behind the profile picture. Decorative only. */
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(520px 320px at 50% 8%, rgba(139, 92, 246, 0.35), transparent 70%),
-        radial-gradient(420px 260px at 90% 100%, rgba(99, 102, 241, 0.22), transparent 70%);
-    pointer-events: none;
 }
 
 .hero-inner {
@@ -139,7 +130,7 @@ a:hover {
     font-size: 0.85rem;
     color: var(--muted);
     background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(167, 139, 250, 0.35);
+    border: 1px solid rgba(74, 222, 128, 0.35);
     border-radius: 999px;
 }
 
@@ -155,7 +146,7 @@ a:hover {
 .hero-role {
     font-size: clamp(1.05rem, 2.2vw + 0.6rem, 1.35rem);
     font-weight: 600;
-    color: #ddd6fe;
+    color: var(--accent-soft);
     min-height: 1.7em;
 }
 
@@ -189,7 +180,7 @@ a:hover {
     border-radius: 50%;
     border: 4px solid var(--accent);
     margin: 0 auto 20px;
-    box-shadow: 0 0 0 8px rgba(167, 139, 250, 0.12), 0 0 40px rgba(167, 139, 250, 0.35);
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, 0.12), 0 0 40px rgba(74, 222, 128, 0.35);
 }
 
 /* ==================================
@@ -230,8 +221,8 @@ nav {
     height: 40px;
     flex-shrink: 0;
     border-radius: 10px;
-    background: var(--accent-gradient);
-    color: #ffffff;
+    background: var(--accent-strong);
+    color: var(--on-accent);
     font-weight: 800;
     font-size: 0.9rem;
     letter-spacing: 0.02em;
@@ -239,7 +230,7 @@ nav {
 }
 
 .nav-brand:hover {
-    color: #ffffff;
+    color: var(--on-accent);
 }
 
 .nav-links {
@@ -283,7 +274,7 @@ nav {
 
 .nav-links a:hover {
     color: #ffffff;
-    background: rgba(167, 139, 250, 0.1);
+    background: rgba(74, 222, 128, 0.1);
 }
 
 .nav-links a.active {
@@ -330,7 +321,7 @@ h2::after {
     height: 3px;
     margin-top: 10px;
     border-radius: 3px;
-    background: var(--accent-gradient);
+    background: var(--accent-strong);
 }
 
 /* Scroll reveal: only hidden when JavaScript is running (see index.html). */
@@ -402,8 +393,8 @@ h2::after {
 
 .skill-level {
     font-size: 0.8rem;
-    color: #a5b4fc;
-    background: #1e1b4b;
+    color: var(--accent-soft);
+    background: var(--accent-tint);
     padding: 3px 10px;
     border-radius: 999px;
     white-space: nowrap;
@@ -419,7 +410,7 @@ h2::after {
 .skill-progress {
     width: 0;
     height: 100%;
-    background: linear-gradient(90deg, #6366f1, #a78bfa);
+    background: var(--accent-strong);
     border-radius: 999px;
     transition: width 1.2s var(--ease);
 }
@@ -428,6 +419,17 @@ h2::after {
     margin: 10px 0 0;
     font-size: 0.85rem;
     color: var(--subtle);
+}
+
+.skill-group {
+    margin: 24px 0 12px;
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+.skill-group + .skills-grid {
+    margin-top: 0;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
 
 /* Projects */
@@ -449,7 +451,7 @@ h2::after {
 .project-card:hover {
     transform: translateY(-4px);
     border-color: var(--accent-strong);
-    box-shadow: 0 14px 34px rgba(76, 29, 149, 0.28);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
 }
 
 .project-gallery {
@@ -458,7 +460,11 @@ h2::after {
     gap: 14px;
     align-items: end;
     padding: 20px 20px 0;
-    background: linear-gradient(135deg, #1e1b4b, #111827);
+    background: var(--accent-tint);
+}
+
+.project-gallery.single {
+    grid-template-columns: 1fr;
 }
 
 .project-gallery figure {
@@ -491,7 +497,7 @@ h2::after {
 }
 
 .project-body h3 {
-    color: #c4b5fd;
+    color: var(--accent-soft);
     margin: 0 0 8px;
     font-size: 1.4rem;
     line-height: 1.25;
@@ -531,8 +537,8 @@ h2::after {
 }
 
 .tags li {
-    color: #a5b4fc;
-    background: #1e1b4b;
+    color: var(--accent-soft);
+    background: var(--accent-tint);
     padding: 4px 10px;
     border-radius: 6px;
     font-size: 0.8rem;
@@ -565,19 +571,53 @@ h2::after {
 #message,
 #greeting {
     text-align: center;
-    color: #c4b5fd;
+    color: var(--accent-soft);
     min-height: 1.7em;
     margin: 14px auto 0;
 }
 
 /* Contact */
 
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 28px;
+    margin-top: 20px;
+}
+
+.contact-info h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.contact-info p {
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-info a {
+    display: inline-block;
+    padding: 8px 0;
+}
+
+.field-error {
+    color: #fca5a5;
+    font-size: 0.85rem;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+#contactForm [aria-invalid="true"] {
+    border-color: #f87171;
+}
+
 #contactForm {
     display: flex;
     flex-direction: column;
     gap: 8px;
     max-width: 640px;
-    margin-top: 20px;
 }
 
 #contactForm label {
@@ -621,7 +661,7 @@ h2::after {
 #formStatus {
     min-height: 1.7em;
     margin: 14px 0 0;
-    color: #c4b5fd;
+    color: var(--accent-soft);
 }
 
 #formStatus[data-state="success"] {
@@ -630,11 +670,6 @@ h2::after {
 
 #formStatus[data-state="error"] {
     color: #fca5a5;
-}
-
-.contact-links {
-    margin: 12px 0 0;
-    color: var(--subtle);
 }
 
 label {
@@ -672,9 +707,9 @@ button {
     margin: 0;
     padding: 10px 24px;
     border-radius: var(--radius-sm);
-    background: var(--accent-gradient);
+    background: var(--accent-strong);
     border: 1px solid transparent;
-    color: #ffffff;
+    color: var(--on-accent);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
@@ -683,9 +718,9 @@ button {
 }
 
 .btn:hover {
-    color: #ffffff;
+    color: var(--on-accent);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
 }
 
 .btn:active {
@@ -708,7 +743,7 @@ button {
 
 .btn-outline:hover {
     color: #ffffff;
-    background: rgba(139, 92, 246, 0.18);
+    background: rgba(34, 197, 94, 0.18);
     box-shadow: none;
 }
 
@@ -754,7 +789,7 @@ body.custom-bg footer {
 }
 
 body.custom-bg footer a {
-    color: #3730a3;
+    color: #14532d;
 }
 
 /* ==================================
@@ -765,12 +800,12 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-    outline: 2px solid #c4b5fd;
+    outline: 2px solid var(--accent-soft);
     outline-offset: 3px;
 }
 
 body.custom-bg footer a:focus-visible {
-    outline-color: #3730a3;
+    outline-color: #14532d;
 }
 
 /* ==================================
@@ -853,6 +888,11 @@ body.custom-bg footer a:focus-visible {
         padding: 22px 18px;
     }
 
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
     .project-gallery {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -868,11 +908,11 @@ body.custom-bg footer a:focus-visible {
         object-fit: cover;
     }
 
-    .project-gallery figure:last-child {
+    .project-gallery figure:nth-child(2) {
         text-align: center;
     }
 
-    .project-gallery figure:last-child img {
+    .project-gallery figure:nth-child(2) img {
         width: auto;
         max-width: 70%;
         max-height: 360px;
@@ -891,6 +931,9 @@ body.custom-bg footer a:focus-visible {
     .hero-links .btn,
     .project-links .btn {
         flex: 1 1 140px;
+        padding-left: 12px;
+        padding-right: 12px;
+        white-space: nowrap;
     }
 
     #contactForm button {
